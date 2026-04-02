@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+    
+   
+<!-- partial:index.partial.html -->
+<div class="flower">
+        <div class="f-wrapper">
+            <div class="flower__line"></div>
+            <div class="f">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__leaf flower__leaf--5"></div>
+                <div class="flower__leaf flower__leaf--6"></div>
+                <div class="flower__leaf flower__leaf--7"></div>
+                <div class="flower__leaf flower__leaf--8 flower__fall-down--yellow"></div>
+            </div>
+        </div>
+
+        <div class="f-wrapper f-wrapper--2">
+            <div class="flower__line"></div>
+            <div class="f">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__leaf flower__leaf--5"></div>
+                <div class="flower__leaf flower__leaf--6"></div>
+                <div class="flower__leaf flower__leaf--7"></div>
+                <div class="flower__leaf flower__leaf--8 flower__fall-down--pink"></div>
+            </div>
+        </div>
+
+        <div class="f-wrapper f-wrapper--3">
+            <div class="flower__line"></div>
+            <div class="f">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__leaf flower__leaf--5"></div>
+                <div class="flower__leaf flower__leaf--6"></div>
+                <div class="flower__leaf flower__leaf--7"></div>
+                <div class="flower__leaf flower__leaf--8 flower__fall-down--purple"></div>
+            </div>
+        </div>
+        <div class="flower__glass"></div>
+    </div>
+<!-- partial -->
+<style>
+
+/* RESET */
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* BACKGROUND */
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+  overflow:hidden;
+}
+
+/* ================= BUTTON ================= */
+
+
+
+.btn-shine{
+  position:absolute;   /* KEY CHANGE */
+  top:300px;            /* distance from top */
+  left:85px;           /* distance from left */
+
+  padding: 10px 20px;  /* smaller button */
+  font-size:26px;
+  text-decoration:none;
+  color:white;
+  border-radius:50px;
+  background: linear-gradient(45deg, #f56a84, #ff99ac, #c77dff);
+  background-size:300%;
+  animation: gradientMove 6s infinite linear;
+  box-shadow: 0 0 25px rgba(255, 77, 109, 0.6);
+  overflow:hidden;
+  transition:0.3s;
+}
+
+/* Hover glow */
+.btn-shine:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 45px rgba(240, 98, 124, 0.9);
+}
+
+/* Shine effect */
+.btn-shine::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-75%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.8),
+    transparent
+  );
+  transform:skewX(-25deg);
+}
+
+.btn-shine:hover::before{
+  animation: shine 1s;
+}
+
+/* Ripple */
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.5);
+  transform:scale(0);
+  animation:rippleAnim 0.6s linear;
+}
+
+/* Animations */
+@keyframes gradientMove{
+  0%{background-position:0%;}
+  100%{background-position:300%;}
+}
+
+@keyframes shine{
+  100%{ left:125%; }
+}
+
+@keyframes rippleAnim{
+  to{
+    transform:scale(4);
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="https://arex20.github.io/baket_letter/" class="btn-shine" id="loveBtn">
+  Click Here Love 💖
+</a>
+
+<script>
+// Ripple effect
+const button = document.getElementById("loveBtn");
+
+button.addEventListener("click", function(e){
+  const circle = document.createElement("span");
+  circle.classList.add("ripple");
+
+  const rect = button.getBoundingClientRect();
+  circle.style.left = `${e.clientX - rect.left}px`;
+  circle.style.top = `${e.clientY - rect.top}px`;
+
+  this.appendChild(circle);
+
+  setTimeout(() => circle.remove(), 600);
+});
+</script>
+
+
+  
+</body>
+</html>
+ 
